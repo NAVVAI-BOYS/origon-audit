@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rented Intelligence Audit — Origon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="logomark">
+      <svg class="o-star" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 L14.6 9.4 L22 12 L14.6 14.6 L12 22 L9.4 14.6 L2 12 L9.4 9.4 Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand">origon</span>
+    </div>
+    <span class="topbar-note">Nothing missing. Nothing rented.</span>
+  </header>
+
+  <!-- LANDING -->
+  <section id="landing" class="panel">
+    <div class="hero">
+      <div>
+        <h1>The<br>Rented<br><span class="grey">Intelligence</span><br><span class="grey">Audit</span></h1>
+        <p class="tagline">Nothing missing. Nothing rented.</p>
+        <p class="lede">Every seat, subscription and API token you pay for teaches someone else's model
+        and sits on someone else's meter. Ten minutes, your own figures only: what renting costs you,
+        what leaves the building, and the path to owning the stack.</p>
+      </div>
+      <div class="prism-wrap"><svg id="prism" viewBox="0 0 420 360" style="width:100%;height:auto" aria-hidden="true"></svg></div>
+    </div>
+
+    <div class="lane-cards">
+      <button class="lane-card" data-lane="enterprise">
+        <span class="lane-kicker">For enterprise decision makers</span>
+        <span class="lane-title">Rent vs Own Audit</span>
+        <span class="lane-desc">You buy or run AI inside an organisation. Your sovereignty verdict, the cost
+        of renting over 3 years from your own spend, and a 90 day path to private AI. Includes a voice
+        section if you run contact centres.</span>
+        <span class="lane-go">Start the audit →</span>
+      </button>
+      <button class="lane-card" data-lane="partner">
+        <span class="lane-kicker">For consultancies, GSIs and MSPs</span>
+        <span class="lane-title">Partner Fit Assessment</span>
+        <span class="lane-desc">You own client relationships and business process knowledge. What a practice
+        built on Origon's stack looks like: what you bring, what Origon brings, and your readiness
+        to co sell.</span>
+        <span class="lane-go">Check the fit →</span>
+      </button>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof"><span class="p-val">70,000</span><span class="p-label">calls a day on one production voice deployment</span></div>
+      <div class="proof"><span class="p-val">32</span><span class="p-label">languages served by one European service desk</span></div>
+      <div class="proof"><span class="p-val">99.999%</span><span class="p-label">uptime, contractual, because the whole path is owned</span></div>
+      <div class="proof"><span class="p-val">&lt;100ms</span><span class="p-label">latency, contractual, on Origon's own inference engine</span></div>
+    </div>
+
+    <div class="currency-row">
+      <span>Currency:</span>
+      <button class="chip cur active" data-cur="£">£</button>
+      <button class="chip cur" data-cur="$">$</button>
+      <button class="chip cur" data-cur="€">€</button>
+      <span class="fineprint" style="margin-left:auto">No login. Your answers stay in this session until you choose to receive the report.</span>
+    </div>
+  </section>
+
+  <!-- RESUME BANNER -->
+  <div id="resume-banner" class="resume-banner hidden">
+    <span>Pick up where you left off?</span>
+    <button id="resume-yes" class="btn small">Resume</button>
+    <button id="resume-no" class="btn small ghost">Start fresh</button>
+  </div>
+
+  <!-- QUESTIONS -->
+  <section id="quiz" class="panel card-panel hidden">
+    <div class="progress"><div id="progress-fill"></div></div>
+    <p class="eyebrow" id="q-step"></p>
+    <h2 id="q-text"></h2>
+    <p class="q-why" id="q-why"></p>
+    <div id="q-body"></div>
+    <div class="q-actions">
+      <button id="q-back" class="btn ghost">Back</button>
+      <button id="q-notsure" class="btn ghost">Not sure? Ask me a different way</button>
+      <button id="q-next" class="btn">Continue</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loading" class="panel card-panel hidden center">
+    <div class="prism-loader"><svg id="prism-load" viewBox="0 0 220 140" width="220" height="140" aria-hidden="true"></svg></div>
+    <p id="loading-msg">Reading your answers…</p>
+  </section>
+
+  <!-- EMAIL GATE -->
+  <section id="gate" class="panel card-panel hidden">
+    <p class="eyebrow">Your report is ready</p>
+    <h2 id="gate-teaser"></h2>
+    <p class="lede" id="gate-teaser-sub"></p>
+    <div class="gate-form">
+      <div class="row2">
+        <input id="g-first" type="text" placeholder="First name *" required>
+        <input id="g-last" type="text" placeholder="Last name *" required>
+      </div>
+      <input id="g-company" type="text" placeholder="Company *" required>
+      <input id="g-email" type="email" placeholder="Work email *" required>
+      <button id="g-unlock" class="btn wide">Unlock my full report</button>
+      <p class="fineprint" style="margin-top:10px">The full report is also sent to your inbox so you can forward it to
+      colleagues who were not in the room.</p>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="panel hidden"></section>
+
+</div>
+
+<script>window.CALENDLY_URL = "{{ calendly | default('https://calendly.com/navvai') }}";</script>
+<script src="/static/app.js"></script>
+</body>
+</html>
